@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ნაბიჯ-ნაბიჯ ასისტენტი</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <p class="eyebrow">HCI საკურსო პროექტი · სასწავლო დემო</p>
+        <h1>ნაბიჯ-ნაბიჯ ასისტენტი</h1>
+        <p class="lead">
+          კომპიუტერი გიჩვენებს, რა უნდა გააკეთო ახლა და როგორ. აირჩიე ამოცანა და
+          სცადე.
+        </p>
+        <div
+          class="tabs"
+          id="scenarioTabs"
+          role="group"
+          aria-label="ამოცანის არჩევა"
+        ></div>
+      </div>
+    </header>
+
+    <main class="wrap layout">
+      <section class="main" aria-labelledby="stepTitle">
+        <ol class="stepper" id="stepper" aria-label="ნაბიჯები"></ol>
+        <div class="progress" aria-hidden="true">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="progress-text" id="progressText" aria-live="polite"></p>
+
+        <div class="card" id="stepCard">
+          <h2 id="stepTitle" tabindex="-1"></h2>
+          <form id="stepForm" novalidate>
+            <div id="fields"></div>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <div class="actions">
+              <button type="button" class="btn ghost" id="backBtn">
+                ← უკან
+              </button>
+              <button type="button" class="btn link" id="skipBtn" hidden>
+                გამოტოვება
+              </button>
+              <button type="submit" class="btn primary" id="nextBtn">
+                შემდეგი →
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <aside class="side" aria-label="ასისტენტი">
+        <div class="assistant" id="assistant">
+          <div class="assistant-head">
+            <span class="avatar" aria-hidden="true">A</span>
+            <strong>ასისტენტი</strong>
+          </div>
+          <div class="bubble" aria-live="polite">
+            <p class="label">რა გააკეთო ახლა</p>
+            <p id="doText"></p>
+            <p class="label">როგორ</p>
+            <p id="howText"></p>
+          </div>
+          <button type="button" class="btn soft" id="showBtn">
+            აჩვენე მაგალითი
+          </button>
+        </div>
+
+        <div class="principle" id="principle">
+          <p class="label">HCI პრინციპი ამ ნაბიჯზე</p>
+          <h3 id="principleName"></h3>
+          <p id="principleText"></p>
+        </div>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
